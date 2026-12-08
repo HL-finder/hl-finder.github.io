@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>변곡점 찾기 스터디방 1기 모집</title>
+  <title>고점·저점 찾기 스터디방 1기 모집</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     :root {
@@ -13,193 +13,259 @@
       --line: #e2e8f0;
       --surface: #f8fafc;
       --white: #ffffff;
-      --brand: #1e3a8a;
-      --brand-hover: #172554;
-      --brand-soft: #eff6ff;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --gold: #facc15;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-      background: #f1f5f9;
+      background: #e2e8f0;
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       padding-bottom: 84px;
       -webkit-font-smoothing: antialiased;
     }
 
     .page-shell {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
       background: var(--white);
       min-height: 100vh;
-      box-shadow: 0 0 60px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 50px rgba(15, 23, 42, 0.10);
     }
 
-    /* 1. COMPACT HERO */
+    /* 1. VIBRANT HERO (로열 블루-네이비 그라데이션 + 옐로우 포인트 + 레드 라이브 뱃지) */
     .hero {
-      background: #0f172a;
+      background: linear-gradient(155deg, #0b1636 0%, #172e6e 55%, #1d4ed8 100%);
       color: #ffffff;
-      padding: 28px 22px 24px;
+      padding: 24px 20px 22px;
       text-align: center;
-      border-bottom: 1px solid #1e293b;
+      position: relative;
     }
     .hero-eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 0.78rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(255, 255, 255, 0.05);
-      padding: 4px 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
     .hero-title {
-      font-size: 1.75rem;
-      font-weight: 800;
-      line-height: 1.28;
+      font-size: 1.82rem;
+      font-weight: 900;
+      line-height: 1.24;
       letter-spacing: -0.03em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: #ffffff;
       word-break: keep-all;
     }
+    .hero-title .hl {
+      color: var(--gold);
+    }
     .hero-desc {
       font-size: 0.90rem;
-      color: #cbd5e1;
-      font-weight: 500;
-      line-height: 1.55;
-      max-width: 460px;
-      margin: 0 auto;
+      color: #dbeafe;
+      font-weight: 600;
+      line-height: 1.48;
       word-break: keep-all;
     }
     .hero-desc strong {
-      color: #fde047;
+      color: var(--gold);
       font-weight: 800;
     }
 
-    /* 2. COMPACT 4 BENEFITS STRIP */
-    .compact-benefits {
-      padding: 18px 20px 14px;
+    /* 2. VISUAL BANNER FROM VIDEO (영상과 100% 일치하는 개발자 + 차트 비주얼) */
+    .visual-wrap {
+      padding: 14px 16px 0;
       background: var(--white);
-      border-bottom: 1px solid var(--line);
+    }
+    .visual-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #bfdbfe;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12);
+    }
+    .visual-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .visual-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 22, 54, 0.88);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    /* 3. COLORFUL ICON 4-BENEFITS GRID */
+    .compact-benefits {
+      padding: 14px 16px 12px;
+      background: var(--white);
     }
     .benefit-mini-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
     }
     .benefit-mini {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 11px 11px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      border: 1px solid transparent;
     }
-    .benefit-mini-num {
+    .b-blue   { background: #eff6ff; border-color: #bfdbfe; }
+    .b-green  { background: #ecfdf5; border-color: #a7f3d0; }
+    .b-purple { background: #f5f3ff; border-color: #ddd6fe; }
+    .b-coral  { background: #fff7ed; border-color: #fed7aa; }
+
+    .b-icon {
       flex-shrink: 0;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--brand);
-      background: var(--brand-soft);
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #ffffff;
     }
+    .b-blue   .b-icon { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .b-green  .b-icon { background: linear-gradient(135deg, #10b981, #059669); }
+    .b-purple .b-icon { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .b-coral  .b-icon { background: linear-gradient(135deg, #f97316, #ea580c); }
+
     .benefit-mini-text {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.81rem;
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1.32;
+      line-height: 1.3;
       word-break: keep-all;
     }
+    .benefit-mini-sub {
+      display: block;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 1px;
+    }
 
-    /* 3. IMMEDIATE APPLICATION FORM */
+    /* 4. IMMEDIATE APPLICATION FORM (시선 집중 컬러 카드) */
     .apply-section {
-      padding: 20px 20px 26px;
+      padding: 10px 16px 22px;
       background: var(--white);
-      border-bottom: 1px solid var(--line);
     }
     .apply-card {
-      background: var(--surface);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 22px 20px;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      border: 2px solid #3b82f6;
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.12);
     }
     .apply-head {
-      margin-bottom: 16px;
-    }
-    .apply-kicker {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--brand);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .apply-title {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0f172a;
       letter-spacing: -0.025em;
       word-break: keep-all;
     }
+    .free-pill {
+      flex-shrink: 0;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
     .apply-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      font-weight: 600;
+      margin-bottom: 14px;
       word-break: keep-all;
     }
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 10px; }
     .form-label {
       display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 800;
       color: var(--ink);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .form-input {
       width: 100%;
       padding: 12px 13px;
       font-size: 0.96rem;
       font-family: inherit;
-      font-weight: 500;
+      font-weight: 600;
       background: var(--white);
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       outline: none;
       color: var(--ink);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .form-input:focus {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
     .consent-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 12px 0 16px;
-      font-size: 0.82rem;
+      margin: 10px 0 14px;
+      font-size: 0.80rem;
       color: var(--ink-2);
       font-weight: 600;
     }
     .consent-label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
     }
     .consent-label input {
       width: 16px;
       height: 16px;
-      accent-color: var(--ink);
+      accent-color: var(--blue);
       cursor: pointer;
     }
     .privacy-toggle {
@@ -207,7 +273,7 @@
       border: none;
       color: var(--muted);
       text-decoration: underline;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
@@ -218,28 +284,32 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.5;
     }
     .submit-btn {
       display: block;
       width: 100%;
-      background: var(--ink);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff !important;
       text-decoration: none;
       text-align: center;
       font-family: inherit;
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: 1.04rem;
+      font-weight: 900;
       padding: 15px 16px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: background 0.15s ease;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
     }
-    .submit-btn:hover { background: #1e293b; }
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+    }
 
     .success-box {
       display: none;
@@ -248,8 +318,8 @@
     }
     .success-badge {
       display: inline-block;
-      background: var(--brand-soft);
-      color: var(--brand);
+      background: #dbeafe;
+      color: #1d4ed8;
       font-size: 0.80rem;
       font-weight: 800;
       padding: 5px 12px;
@@ -257,31 +327,31 @@
       margin-bottom: 10px;
     }
     .success-title {
-      font-size: 1.20rem;
-      font-weight: 800;
+      font-size: 1.18rem;
+      font-weight: 900;
       color: var(--ink);
       margin-bottom: 12px;
     }
     .success-desc {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--ink-2);
       font-weight: 600;
       margin-bottom: 16px;
       line-height: 1.58;
       text-align: left;
       background: var(--white);
-      border: 1px solid var(--line);
+      border: 1px solid #bfdbfe;
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       word-break: keep-all;
     }
 
-    /* 4. COMPACT PRICE NOTICE */
+    /* 5. COMPACT PRICE STRIP */
     .price-strip {
-      padding: 18px 20px 22px;
+      padding: 0 16px 20px;
       background: var(--white);
     }
     .price-table {
@@ -295,37 +365,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--line);
     }
     .price-row:last-child { border-bottom: none; }
     .price-row.active {
-      background: #f8fafc;
-      border-left: 4px solid var(--ink);
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
     }
     .price-left { display: flex; flex-direction: column; gap: 2px; }
     .price-status { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
-    .price-row.active .price-status { color: var(--brand); }
+    .price-row.active .price-status { color: #2563eb; }
     .price-name { font-size: 0.94rem; font-weight: 800; color: var(--ink); }
-    .price-sub { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .price-sub { font-size: 0.77rem; font-weight: 500; color: var(--muted); }
     .price-right { text-align: right; flex-shrink: 0; }
     .price-strike { display: block; font-size: 0.76rem; font-weight: 600; color: #94a3b8; text-decoration: line-through; }
     .price-amount { font-size: 1.04rem; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
-    .price-row.active .price-amount { font-size: 1.30rem; color: var(--ink); }
+    .price-row.active .price-amount { font-size: 1.32rem; color: #2563eb; font-weight: 900; }
 
-    /* 5. BUSINESS FOOTER */
+    /* 6. BUSINESS FOOTER */
     .biz-footer {
       background: var(--surface);
       border-top: 1px solid var(--line);
-      padding: 24px 20px 32px;
+      padding: 22px 18px 30px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      line-height: 1.68;
+      line-height: 1.65;
     }
     .biz-footer strong { color: var(--ink-2); font-weight: 700; }
 
-    /* 6. STICKY BOTTOM BAR */
+    /* 7. STICKY BOTTOM BAR */
     .sticky-cta-bar {
       position: fixed;
       bottom: 0;
@@ -335,91 +405,112 @@
       z-index: 9990;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border-top: 1px solid var(--line);
-      padding: 10px 16px;
-      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+      border-top: 1px solid #bfdbfe;
+      padding: 10px 14px;
+      box-shadow: 0 -4px 18px rgba(37, 99, 235, 0.10);
     }
     .sticky-inner {
-      max-width: 600px;
+      max-width: 580px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .sticky-info { display: flex; flex-direction: column; gap: 1px; }
-    .sticky-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-    .sticky-timer-row { display: flex; align-items: baseline; gap: 8px; }
-    .sticky-price { font-size: 0.94rem; font-weight: 800; color: var(--ink); }
-    .sticky-timer { font-size: 0.86rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .sticky-label { font-size: 0.71rem; font-weight: 700; color: var(--muted); }
+    .sticky-timer-row { display: flex; align-items: baseline; gap: 7px; }
+    .sticky-price { font-size: 0.92rem; font-weight: 900; color: var(--ink); }
+    .sticky-timer { font-size: 0.86rem; font-weight: 900; color: #ef4444; font-variant-numeric: tabular-nums; }
     .sticky-main-btn {
       flex-shrink: 0;
-      background: var(--ink);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #ffffff !important;
       text-decoration: none;
       font-size: 0.90rem;
-      font-weight: 800;
+      font-weight: 900;
       padding: 11px 16px;
       border-radius: 10px;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
 
     @media (max-width: 480px) {
-      .hero { padding: 22px 16px 20px; }
-      .hero-title { font-size: 1.55rem; }
+      .hero { padding: 20px 14px 18px; }
+      .hero-title { font-size: 1.56rem; }
       .hero-desc { font-size: 0.84rem; }
-      .compact-benefits { padding: 14px 14px 12px; }
-      .benefit-mini-grid { gap: 6px; }
-      .benefit-mini { padding: 8px 10px; }
-      .benefit-mini-text { font-size: 0.77rem; }
-      .apply-section { padding: 14px 14px 20px; }
-      .apply-card { padding: 18px 16px; }
-      .apply-title { font-size: 1.15rem; }
+      .visual-wrap { padding: 12px 14px 0; }
+      .compact-benefits { padding: 12px 14px 10px; }
+      .benefit-mini { padding: 9px 9px; gap: 8px; }
+      .b-icon { width: 30px; height: 30px; }
+      .benefit-mini-text { font-size: 0.76rem; }
+      .apply-section { padding: 8px 14px 16px; }
+      .apply-card { padding: 16px 14px; }
+      .apply-title { font-size: 1.08rem; }
     }
   </style>
 </head>
 <body>
   <div class="page-shell">
-    <!-- 1. COMPACT HERO -->
+    <!-- 1. VIBRANT HERO -->
     <header class="hero">
-      <div class="hero-eyebrow">1기 얼리버드 모집 · 오늘 23:00 마감</div>
-      <h1 class="hero-title">변곡점 찾기 스터디방 1기 모집</h1>
+      <div class="hero-eyebrow"><span class="live-dot"></span> 1기 얼리버드 모집 · 오늘 23:00 마감</div>
+      <h1 class="hero-title"><span class="hl">고점·저점</span> 찾기 스터디방 1기</h1>
       <p class="hero-desc">
-        지나고 나면 다 보이는 무릎과 어깨.<br />
-        1기 얼리버드 기간에는 <strong>4가지 혜택 전부 0원</strong>으로 참여하실 수 있습니다.
+        특허출원 <strong>AI 고점·저점 탐지기</strong> 세팅부터 라이브 강의까지<br />
+        1기 얼리버드 기간에는 <strong>전원 0원 무료</strong>로 참여하실 수 있습니다.
       </p>
     </header>
 
-    <!-- 2. COMPACT 4 BENEFITS -->
+    <!-- 2. DEVELOPER + CHART VISUAL BANNER (영상과 100% 일치) -->
+    <div class="visual-wrap">
+      <div class="visual-card">
+        <span class="visual-badge">특허출원 AI 고점·저점 탐지기</span>
+        <img src="./dev_chart_banner.webp" alt="AI 고점·저점 탐지기 개발자 실시간 차트 화면" />
+      </div>
+    </div>
+
+    <!-- 3. COLORFUL ICON 4-BENEFITS GRID -->
     <section class="compact-benefits">
       <div class="benefit-mini-grid">
-        <div class="benefit-mini">
-          <div class="benefit-mini-num">01</div>
-          <div class="benefit-mini-text">AI변곡점차트_V36<br />개인 PC 무료 세팅</div>
+        <div class="benefit-mini b-blue">
+          <div class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <div class="benefit-mini-text">AI 고점·저점 차트<span class="benefit-mini-sub">개인 PC 무료 세팅</span></div>
         </div>
-        <div class="benefit-mini">
-          <div class="benefit-mini-num">02</div>
-          <div class="benefit-mini-text">변곡점 핵심 전략<br />PDF 전자책 무료</div>
+
+        <div class="benefit-mini b-green">
+          <div class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="benefit-mini-text">핵심 전략 PDF 책<span class="benefit-mini-sub">고점·저점 공식 제공</span></div>
         </div>
-        <div class="benefit-mini">
-          <div class="benefit-mini-num">03</div>
-          <div class="benefit-mini-text">주 1회 개발자 직접<br />LIVE 강의 진행</div>
+
+        <div class="benefit-mini b-purple">
+          <div class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
+          <div class="benefit-mini-text">주 1회 LIVE 강의<span class="benefit-mini-sub">개발자 직접 진행</span></div>
         </div>
-        <div class="benefit-mini">
-          <div class="benefit-mini-num">04</div>
-          <div class="benefit-mini-text">실시간 변곡 신호<br />스터디방 무료 공유</div>
+
+        <div class="benefit-mini b-coral">
+          <div class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div class="benefit-mini-text">실시간 고점·저점<span class="benefit-mini-sub">스터디방 신호 공유</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. IMMEDIATE APPLICATION FORM -->
+    <!-- 4. IMMEDIATE APPLICATION FORM -->
     <section id="applySection" class="apply-section">
       <div class="apply-card">
         <div class="apply-head">
-          <div class="apply-kicker">EARLY BIRD REGISTRATION</div>
-          <h2 class="apply-title">변곡점 찾기 스터디방 1기 입장하기</h2>
-          <p class="apply-sub">성함과 연락처를 남겨주시면 안내 문자로 스터디방 입장 링크를 즉시 보내드립니다.</p>
+          <h2 class="apply-title">고점·저점 스터디방 1기 입장하기</h2>
+          <span class="free-pill">1기 0원 무료</span>
         </div>
+        <p class="apply-sub">성함과 연락처를 남겨주시면 스터디방 입장 링크를 문자로 즉시 보내드립니다.</p>
 
         <form id="leadForm" onsubmit="submitLeadForm(event)">
           <div class="form-group">
@@ -441,30 +532,30 @@
           </div>
 
           <div id="privacyDetail" class="privacy-detail">
-            수집 항목: 이름, 휴대전화번호 / 수집 목적: 변곡점 찾기 스터디방 1기 입장 링크 문자 발송 및 얼리버드 무료 혜택(AI변곡점차트_V36 세팅, PDF 전자책, 주 1회 개발자 라이브 강의, 실시간 신호 공유) 안내 / 보유 기간: 목적 달성 후 지체 없이 파기 (동의 거부 시 입장 링크 발송이 제한될 수 있습니다.)
+            수집 항목: 이름, 휴대전화번호 / 수집 목적: 고점·저점 찾기 스터디방 1기 입장 링크 문자 발송 및 얼리버드 무료 혜택(AI 고점·저점 탐지기 세팅, PDF 전자책, 주 1회 개발자 라이브 강의, 실시간 신호 공유) 안내 / 보유 기간: 목적 달성 후 지체 없이 파기
           </div>
 
           <button type="submit" id="leadSubmitBtn" class="submit-btn">
-            1기 얼리버드 무료 입장하기
+            1기 얼리버드 무료 입장하기 →
           </button>
         </form>
 
         <div id="leadSuccessBox" class="success-box">
           <div class="success-badge">입장 준비 완료</div>
-          <div class="success-title">변곡점 찾기 스터디방 1기 입장이 준비되었습니다.</div>
+          <div class="success-title">고점·저점 찾기 스터디방 1기 입장이 준비되었습니다.</div>
           <div class="success-desc">
-            <p>1. 아래 버튼을 눌러 [변곡점 찾기 스터디방]에 입장해 주세요.</p>
-            <p>2. 입장 후 상단 고정글에서 AI변곡점차트_V36 무료 세팅 신청 및 PDF 전자책을 바로 확인하실 수 있습니다.</p>
-            <p>3. 주 1회 개발자 LIVE 강의 일정 및 실시간 변곡 신호 공유를 함께 확인해 주세요.</p>
+            <p>1. 아래 버튼을 눌러 [고점·저점 찾기 스터디방]에 입장해 주세요.</p>
+            <p>2. 입장 후 상단 고정글에서 AI 고점·저점 탐지기 무료 세팅 신청 및 PDF 전자책을 바로 확인하실 수 있습니다.</p>
+            <p>3. 주 1회 개발자 LIVE 강의 일정 및 실시간 고점·저점 신호 공유를 함께 확인해 주세요.</p>
           </div>
           <a href="https://t.me/+b0UUdl5YgJ84NDNl" target="_blank" rel="noopener" class="submit-btn">
-            변곡점 찾기 스터디방 지금 입장하기
+            고점·저점 찾기 스터디방 지금 입장하기 →
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. COMPACT PRICE NOTICE -->
+    <!-- 5. COMPACT PRICE NOTICE -->
     <section class="price-strip">
       <div class="price-table">
         <div class="price-row active">
@@ -500,7 +591,7 @@
         <strong>주소</strong> 서울특별시 강남구 테헤란로5길 7, 13층 106호(역삼동, KG Tower)<br />
         <strong>문의</strong> whynotcorp.kr@gmail.com &nbsp;|&nbsp; <strong>대표번호</strong> 010-9834-0272
       </div>
-      본 페이지는 차트 패턴 분석 교육 콘텐츠 및 변곡점 찾기 스터디방 1기 무료 입장 안내를 목적으로 합니다.<br />
+      본 페이지는 차트 패턴 분석 교육 콘텐츠 및 고점·저점 찾기 스터디방 1기 무료 입장 안내를 목적으로 합니다.<br />
       특정 상품의 권유나 자문 서비스가 아니며, 모든 학습 및 프로그램 활용의 판단과 책임은 본인에게 있습니다.
     </footer>
   </div>
@@ -625,7 +716,7 @@
         console.error('Solapi direct send error:', err);
       }
 
-      const msgText = `🔔 [신규 유튜브광고 신청 접수 - 변곡점 찾기 스터디방 1기]\n\n이름: ${name}\n연락처: ${phone}`;
+      const msgText = `🔔 [신규 유튜브광고 신청 접수 - 고점·저점 찾기 스터디방 1기]\n\n이름: ${name}\n연락처: ${phone}`;
       try {
         await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
           method: 'POST',
