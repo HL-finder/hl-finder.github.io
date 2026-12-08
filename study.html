@@ -26,7 +26,7 @@
       background: #e2e8f0;
       color: var(--ink);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 0;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -395,45 +395,7 @@
     }
     .biz-footer strong { color: var(--ink-2); font-weight: 700; }
 
-    /* 7. STICKY BOTTOM BAR */
-    .sticky-cta-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      z-index: 9990;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid #bfdbfe;
-      padding: 10px 14px;
-      box-shadow: 0 -4px 18px rgba(37, 99, 235, 0.10);
-    }
-    .sticky-inner {
-      max-width: 580px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .sticky-info { display: flex; flex-direction: column; gap: 1px; }
-    .sticky-label { font-size: 0.71rem; font-weight: 700; color: var(--muted); }
-    .sticky-timer-row { display: flex; align-items: baseline; gap: 7px; }
-    .sticky-price { font-size: 0.92rem; font-weight: 900; color: var(--ink); }
-    .sticky-timer { font-size: 0.86rem; font-weight: 900; color: #ef4444; font-variant-numeric: tabular-nums; }
-    .sticky-main-btn {
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff !important;
-      text-decoration: none;
-      font-size: 0.90rem;
-      font-weight: 900;
-      padding: 11px 16px;
-      border-radius: 10px;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-    }
+    
 
     @media (max-width: 480px) {
       .hero { padding: 20px 14px 18px; }
@@ -454,7 +416,7 @@
   <div class="page-shell">
     <!-- 1. VIBRANT HERO -->
     <header class="hero">
-      <div class="hero-eyebrow"><span class="live-dot"></span> 2기 얼리버드 모집 · 오늘 23:00 마감</div>
+      <div class="hero-eyebrow"><span class="live-dot"></span> 2기 얼리버드 마감까지 <span id="liveCountdown" style="color:#fde047;font-variant-numeric:tabular-nums;margin-left:2px;">00:00:00 남음</span></div>
       <h1 class="hero-title"><span class="hl">고점·저점</span> 찾기 스터디방 2기</h1>
       <p class="hero-desc">
         특허출원 <strong>AI 고점·저점 탐지기</strong> 세팅부터 라이브 강의까지<br />
@@ -594,20 +556,6 @@
       본 페이지는 차트 패턴 분석 교육 콘텐츠 및 고점·저점 찾기 스터디방 2기 무료 입장 안내를 목적으로 합니다.<br />
       특정 상품의 권유나 자문 서비스가 아니며, 모든 학습 및 프로그램 활용의 판단과 책임은 본인에게 있습니다.
     </footer>
-  </div>
-
-  <!-- 6. CLEAN MINIMAL STICKY BOTTOM BAR -->
-  <div class="sticky-cta-bar">
-    <div class="sticky-inner">
-      <div class="sticky-info">
-        <span class="sticky-label">2기 얼리버드 오늘 23시 마감</span>
-        <div class="sticky-timer-row">
-          <span class="sticky-price">비용 0원</span>
-          <span id="liveCountdown" class="sticky-timer">00:00:00 남음</span>
-        </div>
-      </div>
-      <a href="#applySection" class="sticky-main-btn">무료 입장하기</a>
-    </div>
   </div>
 
   <script>
