@@ -23,314 +23,150 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       background: #f1f5f9;
       color: var(--ink);
-      line-height: 1.65;
-      padding-bottom: 96px;
+      line-height: 1.55;
+      padding-bottom: 84px;
       -webkit-font-smoothing: antialiased;
     }
 
     .page-shell {
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
       background: var(--white);
       min-height: 100vh;
       box-shadow: 0 0 60px rgba(15, 23, 42, 0.06);
     }
 
-    /* 1. HERO - 차분하고 무게감 있는 프리미엄 다크 네이비 */
+    /* 1. COMPACT HERO */
     .hero {
       background: #0f172a;
       color: #ffffff;
-      padding: 60px 32px 54px;
+      padding: 28px 22px 24px;
       text-align: center;
       border-bottom: 1px solid #1e293b;
     }
     .hero-eyebrow {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 22px;
-      letter-spacing: 0.01em;
+      margin-bottom: 12px;
     }
     .hero-title {
-      font-size: 2.35rem;
+      font-size: 1.75rem;
       font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.035em;
-      margin-bottom: 18px;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
       color: #ffffff;
       word-break: keep-all;
     }
     .hero-desc {
-      font-size: 1.02rem;
-      color: #94a3b8;
+      font-size: 0.90rem;
+      color: #cbd5e1;
       font-weight: 500;
-      line-height: 1.68;
-      max-width: 480px;
-      margin: 0 auto 30px;
+      line-height: 1.55;
+      max-width: 460px;
+      margin: 0 auto;
       word-break: keep-all;
     }
     .hero-desc strong {
-      color: #f8fafc;
-      font-weight: 700;
-    }
-    .hero-cta-btn {
-      display: inline-block;
-      width: 100%;
-      max-width: 340px;
-      background: #ffffff;
-      color: #0f172a !important;
-      text-decoration: none;
-      font-size: 1.04rem;
+      color: #fde047;
       font-weight: 800;
-      padding: 16px 24px;
-      border-radius: 10px;
-      letter-spacing: -0.01em;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .hero-cta-btn:hover {
-      background: #f1f5f9;
-      transform: translateY(-1px);
     }
 
-    /* COMMON SECTIONS */
-    .section {
-      padding: 52px 32px;
+    /* 2. COMPACT 4 BENEFITS STRIP */
+    .compact-benefits {
+      padding: 18px 20px 14px;
+      background: var(--white);
       border-bottom: 1px solid var(--line);
     }
-    .sec-kicker {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--brand);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+    .benefit-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .sec-title {
-      font-size: 1.56rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.38;
-      letter-spacing: -0.03em;
-      margin-bottom: 28px;
-      word-break: keep-all;
-    }
-
-    /* 2. 3 CORE BENEFITS - 매거진/브로셔 스타일의 정갈한 화이트 카드 */
-    .benefit-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .benefit-card {
-      background: var(--white);
+    .benefit-mini {
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px 24px;
+      border-radius: 10px;
+      padding: 10px 12px;
       display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+      align-items: center;
+      gap: 8px;
     }
-    .benefit-num {
+    .benefit-mini-num {
       flex-shrink: 0;
-      font-size: 0.85rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--brand);
       background: var(--brand-soft);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
     }
-    .benefit-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-      word-break: keep-all;
-    }
-    .benefit-desc {
-      font-size: 0.94rem;
-      color: var(--ink-2);
-      font-weight: 500;
-      line-height: 1.62;
-      word-break: keep-all;
-    }
-
-    /* CHART RIGHT BELOW BENEFIT 3 */
-    .chart-wrap {
-      margin-top: 28px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--white);
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
-    }
-    .chart-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 18px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .chart-header strong {
-      color: var(--ink);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .chart-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* 3. EARLY BIRD PRICING - 고급 멤버십 요금표 스타일 */
-    .price-table {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--white);
-    }
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 22px;
-      border-bottom: 1px solid var(--line);
-    }
-    .price-row:last-child {
-      border-bottom: none;
-    }
-    .price-row.active {
-      background: #f8fafc;
-      border-left: 4px solid var(--ink);
-    }
-    .price-left {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .price-status {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-    }
-    .price-row.active .price-status {
-      color: var(--brand);
-    }
-    .price-name {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-    .price-sub {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .price-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .price-strike {
-      display: block;
+    .benefit-mini-text {
       font-size: 0.82rem;
-      font-weight: 600;
-      color: #94a3b8;
-      text-decoration: line-through;
-      margin-bottom: 2px;
-    }
-    .price-amount {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--ink-2);
-      white-space: nowrap;
-    }
-    .price-row.active .price-amount {
-      font-size: 1.48rem;
+      font-weight: 700;
       color: var(--ink);
-    }
-    .earlybird-note {
-      margin-top: 16px;
-      font-size: 0.88rem;
-      color: var(--ink-2);
-      font-weight: 600;
-      text-align: center;
-      background: var(--surface);
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
-    .earlybird-note strong {
-      color: var(--ink);
-      font-weight: 800;
+      line-height: 1.32;
+      word-break: keep-all;
     }
 
-    /* 4. APPLICATION FORM - 신뢰감 있는 정갈한 신청 카드 */
+    /* 3. IMMEDIATE APPLICATION FORM */
     .apply-section {
-      padding: 40px 32px 44px;
+      padding: 20px 20px 26px;
       background: var(--white);
       border-bottom: 1px solid var(--line);
     }
     .apply-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 32px 28px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px 20px;
     }
     .apply-head {
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .apply-kicker {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--brand);
       letter-spacing: 0.04em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .apply-title {
-      font-size: 1.42rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: -0.025em;
       word-break: keep-all;
     }
     .apply-sub {
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       color: var(--muted);
       font-weight: 500;
       word-break: keep-all;
     }
-    .form-group { margin-bottom: 15px; }
+    .form-group { margin-bottom: 12px; }
     .form-label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .form-input {
       width: 100%;
-      padding: 13px 14px;
-      font-size: 0.98rem;
+      padding: 12px 13px;
+      font-size: 0.96rem;
       font-family: inherit;
       font-weight: 500;
       background: var(--white);
@@ -349,8 +185,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 16px 0 20px;
-      font-size: 0.85rem;
+      margin: 12px 0 16px;
+      font-size: 0.82rem;
       color: var(--ink-2);
       font-weight: 600;
     }
@@ -371,7 +207,7 @@
       border: none;
       color: var(--muted);
       text-decoration: underline;
-      font-size: 0.80rem;
+      font-size: 0.78rem;
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
@@ -381,11 +217,11 @@
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.79rem;
+      padding: 10px 12px;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.55;
+      margin-bottom: 14px;
+      line-height: 1.5;
     }
     .submit-btn {
       display: block;
@@ -395,69 +231,101 @@
       text-decoration: none;
       text-align: center;
       font-family: inherit;
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      padding: 16px 18px;
+      padding: 15px 16px;
       border: none;
       border-radius: 10px;
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .submit-btn:hover {
-      background: #1e293b;
-    }
+    .submit-btn:hover { background: #1e293b; }
 
     .success-box {
       display: none;
       text-align: center;
-      padding: 10px 4px 4px;
+      padding: 8px 4px 4px;
     }
     .success-badge {
       display: inline-block;
       background: var(--brand-soft);
       color: var(--brand);
-      font-size: 0.82rem;
+      font-size: 0.80rem;
       font-weight: 800;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .success-title {
-      font-size: 1.28rem;
+      font-size: 1.20rem;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .success-desc {
-      font-size: 0.91rem;
+      font-size: 0.88rem;
       color: var(--ink-2);
       font-weight: 600;
-      margin-bottom: 20px;
-      line-height: 1.62;
+      margin-bottom: 16px;
+      line-height: 1.58;
       text-align: left;
       background: var(--white);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
+      border-radius: 10px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       word-break: keep-all;
     }
+
+    /* 4. COMPACT PRICE NOTICE */
+    .price-strip {
+      padding: 18px 20px 22px;
+      background: var(--white);
+    }
+    .price-table {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row.active {
+      background: #f8fafc;
+      border-left: 4px solid var(--ink);
+    }
+    .price-left { display: flex; flex-direction: column; gap: 2px; }
+    .price-status { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .price-row.active .price-status { color: var(--brand); }
+    .price-name { font-size: 0.94rem; font-weight: 800; color: var(--ink); }
+    .price-sub { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .price-right { text-align: right; flex-shrink: 0; }
+    .price-strike { display: block; font-size: 0.76rem; font-weight: 600; color: #94a3b8; text-decoration: line-through; }
+    .price-amount { font-size: 1.04rem; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+    .price-row.active .price-amount { font-size: 1.30rem; color: var(--ink); }
 
     /* 5. BUSINESS FOOTER */
     .biz-footer {
       background: var(--surface);
       border-top: 1px solid var(--line);
-      padding: 28px 24px 36px;
+      padding: 24px 20px 32px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      line-height: 1.7;
+      line-height: 1.68;
     }
     .biz-footer strong { color: var(--ink-2); font-weight: 700; }
 
-    /* 6. MINIMAL STICKY BOTTOM BAR (찌라시 느낌 0% — 깔끔한 화이트 글래스 바) */
+    /* 6. STICKY BOTTOM BAR */
     .sticky-cta-bar {
       position: fixed;
       bottom: 0;
@@ -468,100 +336,83 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--line);
-      padding: 12px 20px;
+      padding: 10px 16px;
       box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
     }
     .sticky-inner {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    .sticky-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .sticky-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .sticky-timer-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .sticky-price {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .sticky-timer {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--brand);
-      font-variant-numeric: tabular-nums;
-    }
+    .sticky-info { display: flex; flex-direction: column; gap: 1px; }
+    .sticky-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .sticky-timer-row { display: flex; align-items: baseline; gap: 8px; }
+    .sticky-price { font-size: 0.94rem; font-weight: 800; color: var(--ink); }
+    .sticky-timer { font-size: 0.86rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
     .sticky-main-btn {
       flex-shrink: 0;
       background: var(--ink);
       color: #ffffff !important;
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.90rem;
       font-weight: 800;
-      padding: 13px 22px;
+      padding: 11px 16px;
       border-radius: 10px;
       white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .sticky-main-btn:hover {
-      background: #1e293b;
     }
 
-    @media (max-width: 640px) {
-      .hero { padding: 46px 20px 42px; }
-      .hero-title { font-size: 1.88rem; }
-      .hero-desc { font-size: 0.94rem; }
-      .section { padding: 38px 20px; }
-      .sec-title { font-size: 1.35rem; }
-      .benefit-card { padding: 18px 16px; gap: 14px; }
-      .benefit-title { font-size: 1.04rem; }
-      .benefit-desc { font-size: 0.90rem; }
-      .price-row { padding: 16px 16px; }
-      .price-name { font-size: 0.96rem; }
-      .price-amount { font-size: 1.08rem; }
-      .price-row.active .price-amount { font-size: 1.32rem; }
-      .apply-section { padding: 38px 18px; }
-      .apply-card { padding: 24px 18px; }
-      .apply-title { font-size: 1.26rem; }
-      .sticky-cta-bar { padding: 10px 14px; }
-      .sticky-price { font-size: 0.92rem; }
-      .sticky-timer { font-size: 0.84rem; }
-      .sticky-main-btn { font-size: 0.90rem; padding: 12px 16px; }
+    @media (max-width: 480px) {
+      .hero { padding: 22px 16px 20px; }
+      .hero-title { font-size: 1.55rem; }
+      .hero-desc { font-size: 0.84rem; }
+      .compact-benefits { padding: 14px 14px 12px; }
+      .benefit-mini-grid { gap: 6px; }
+      .benefit-mini { padding: 8px 10px; }
+      .benefit-mini-text { font-size: 0.77rem; }
+      .apply-section { padding: 14px 14px 20px; }
+      .apply-card { padding: 18px 16px; }
+      .apply-title { font-size: 1.15rem; }
     }
   </style>
 </head>
 <body>
   <div class="page-shell">
-    <!-- 1. HERO -->
+    <!-- 1. COMPACT HERO -->
     <header class="hero">
       <div class="hero-eyebrow">1기 얼리버드 모집 · 오늘 23:00 마감</div>
-      <h1 class="hero-title">
-        변곡점 찾기 스터디방<br />1기 모집
-      </h1>
+      <h1 class="hero-title">변곡점 찾기 스터디방 1기 모집</h1>
       <p class="hero-desc">
         지나고 나면 다 보이는 무릎과 어깨.<br />
-        <strong>AI변곡점차트_V36 세팅 · 주 1회 무료교육 · 실시간 신호 공유</strong>까지<br />
-        1기 얼리버드 기간에는 비용 0원으로 참여하실 수 있습니다.
+        1기 얼리버드 기간에는 <strong>4가지 혜택 전부 0원</strong>으로 참여하실 수 있습니다.
       </p>
-      <a href="#applySection" class="hero-cta-btn">1기 얼리버드 무료 입장하기</a>
     </header>
 
+    <!-- 2. COMPACT 4 BENEFITS -->
+    <section class="compact-benefits">
+      <div class="benefit-mini-grid">
+        <div class="benefit-mini">
+          <div class="benefit-mini-num">01</div>
+          <div class="benefit-mini-text">AI변곡점차트_V36<br />개인 PC 무료 세팅</div>
+        </div>
+        <div class="benefit-mini">
+          <div class="benefit-mini-num">02</div>
+          <div class="benefit-mini-text">변곡점 핵심 전략<br />PDF 전자책 무료</div>
+        </div>
+        <div class="benefit-mini">
+          <div class="benefit-mini-num">03</div>
+          <div class="benefit-mini-text">주 1회 개발자 직접<br />LIVE 강의 진행</div>
+        </div>
+        <div class="benefit-mini">
+          <div class="benefit-mini-num">04</div>
+          <div class="benefit-mini-text">실시간 변곡 신호<br />스터디방 무료 공유</div>
+        </div>
+      </div>
+    </section>
 
-    <!-- 4. APPLICATION FORM -->
+    <!-- 3. IMMEDIATE APPLICATION FORM -->
     <section id="applySection" class="apply-section">
       <div class="apply-card">
         <div class="apply-head">
@@ -613,55 +464,8 @@
       </div>
     </section>
 
-    <!-- 2. 4 CORE BENEFITS + REAL CHART RIGHT BELOW BENEFIT 4 -->
-    <section class="section">
-      <div class="sec-kicker">Program Benefits</div>
-      <h2 class="sec-title">
-        변곡점 찾기 스터디방 1기<br />4가지 핵심 혜택
-      </h2>
-
-      <div class="benefit-stack">
-        <div class="benefit-card">
-          <div class="benefit-num">01</div>
-          <div>
-            <div class="benefit-title">AI변곡점차트_V36 개인 PC 무료 세팅</div>
-            <div class="benefit-desc">복잡한 차트에서 상단·하단 변곡 구간을 자동으로 표시해주는 AI변곡점차트_V36을 개인 PC에 무료로 원격 세팅해 드립니다.</div>
-          </div>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-num">02</div>
-          <div>
-            <div class="benefit-title">변곡점 핵심 전략 PDF 전자책 무료 제공</div>
-            <div class="benefit-desc">초보자도 차트의 흐름과 변곡 기준 자리를 스스로 읽을 수 있도록 핵심 원리와 실전 원칙을 체계적으로 정리한 전용 PDF 책을 무료로 제공합니다.</div>
-          </div>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-num">03</div>
-          <div>
-            <div class="benefit-title">주 1회 개발자가 직접 진행하는 LIVE 강의</div>
-            <div class="benefit-desc">이론만 나열하는 강의가 아니라, AI변곡점차트_V36을 직접 만든 개발자가 매주 1회 실시간 라이브 강의로 실전 활용법과 기준을 직접 알려드립니다.</div>
-          </div>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-num">04</div>
-          <div>
-            <div class="benefit-title">실시간 라이브 변곡 신호 스터디방 공유</div>
-            <div class="benefit-desc">혼자 차트를 보며 판단하기 어려우실 때, 실시간으로 포착되는 주요 변곡 구간 신호를 스터디방에 함께 공유하며 실전 감각을 익히실 수 있습니다.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. EARLY BIRD PRICING SCHEDULE -->
-    <section class="section">
-      <div class="sec-kicker">Membership Schedule</div>
-      <h2 class="sec-title">
-        1기 얼리버드 모집 일정 및 비용 안내
-      </h2>
-
+    <!-- 4. COMPACT PRICE NOTICE -->
+    <section class="price-strip">
       <div class="price-table">
         <div class="price-row active">
           <div class="price-left">
@@ -685,10 +489,6 @@
             <div class="price-amount">월 98만원 예정</div>
           </div>
         </div>
-      </div>
-
-      <div class="earlybird-note">
-        <strong>오늘 밤 23시까지만 0원</strong>으로 1기 얼리버드 무료 입장이 가능합니다.
       </div>
     </section>
 
